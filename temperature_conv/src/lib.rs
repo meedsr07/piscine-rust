@@ -1,6 +1,6 @@
 // (°F - 32) × 5/9 
 pub fn fahrenheit_to_celsius(f: f64) -> f64 {
-    let c = (f - 32.0) * ( 5.0/ 9.0);
+    let c = (f - 32.0) * ( 9.0 / 5.0);
     c
 }
 
