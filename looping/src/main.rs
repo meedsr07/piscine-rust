@@ -9,7 +9,7 @@ pub fn main() {
         io::stdin().read_line(&mut answer);
         count+=1;
         if answer.trim() == "The letter e" {
-            println!("Number of trials:{}" , count);
+            println!("Number of trials: {}" , count);
             break
         }
 
