@@ -23,7 +23,7 @@ pub fn vertical(player: char, table: [[char; 3]; 3]) -> bool {
 
 pub fn tic_tac_toe(table: [[char; 3]; 3]) -> String {
     if diagonals('O', table) || horizontal('O', table) || vertical('O', table) {
-        return "player O won"to_string();
+        return "player O won".to_string();
     }
 
     if diagonals('X', table) || horizontal('X', table) || vertical('X', table) {
