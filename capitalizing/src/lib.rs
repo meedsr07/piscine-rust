@@ -26,7 +26,7 @@ pub fn title_case(input: &str) -> String {
     for word in words {
         let mut first = true;
         for mut c in word.chars() {
-            if first {
+            if first ||c.is_whitespace(){
                 if !c.is_ascii_uppercase() {
                     c = c.to_ascii_uppercase();
                     res.push(c);
