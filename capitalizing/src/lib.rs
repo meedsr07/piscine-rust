@@ -19,28 +19,24 @@ pub fn capitalize_first(input: &str) -> String {
     res.trim().to_string()
 }
 
-pub fn title_case(input: &str) -> String {
-    let words = input.split_whitespace() ;
-    let mut res = String::new();
+pub fn title_case(s: &str) -> String {wwwwwww
+    let mut result = String::new();
+    let mut capitalize = true;
 
-    for word in words {
-        let mut first = true;
-        for mut c in word.chars() {
-            if first ||c.is_whitespace(){
-                if !c.is_ascii_uppercase() {
-                    c = c.to_ascii_uppercase();
-                    res.push(c);
-                    first = false;
-                    continue
-                }               
-            }
-            res.push(c);
+    for c in s.chars() {
+        if c.is_whitespace() {
+            result.push(c);
+            capitalize = true;
+        } else if capitalize {
+            result.push(c.to_ascii_uppercase());
+            capitalize = false;
+        } else {
+            result.push(c);
         }
-        res.push(' ')
     }
-    res.trim().to_string()
-}
 
+    result
+}
 
 pub fn change_case(input: &str) -> String {
     let words = input.split_whitespace();
