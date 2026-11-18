@@ -19,7 +19,7 @@ pub fn capitalize_first(input: &str) -> String {
     res.trim().to_string()
 }
 
-pub fn title_case(s: &str) -> String {wwwwwww
+pub fn title_case(s: &str) -> String {
     let mut result = String::new();
     let mut capitalize = true;
 
