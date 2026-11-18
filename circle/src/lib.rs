@@ -33,7 +33,7 @@ impl Circle {
     }
    // circle = Circle { center: Point(500.0, 500.0), radius: 150.0 } area = 70685.83470577035
     pub fn area(&self) -> f64 {
-        3.14159 * (&self.radius).powi(2)
+        std::f64::consts::PI * (&self.radius).powi(2)
     }
 
     pub fn intersect(&self , circle : Circle) ->   bool {
