@@ -1,3 +1,4 @@
+
 pub enum Security {
     Unknown,
     Message,
@@ -8,37 +9,26 @@ pub enum Security {
 
 pub fn fetch_data(server: Result<&str, &str>, security_level: Security) -> String {
     match security_level {
-        Security::Unknown => {
-            match server {
-                Ok(url) => url.to_string(),
-                Err(_) => panic!(),
-            }
-        }
-        Security::Message => {
-            match server {
-                Ok(url) => url.to_string(),
-                Err(_) => panic!("ERROR: program stops")              
-            }
-        }
+        Security::Unknown => server.unwrap().to_string(),
+
+        Security::Message => server.expect("ERROR: program stops").to_string(),
+
         Security::Warning => {
-            match server {
-                Ok(url) => url.to_string(),
-                Err(_) => "WARNING: check the server".to_string()   
-            }        
+            server.unwrap_or("WARNING: check the server").to_string()
         }
+
         Security::NotFound => {
             match server {
-                 Ok(url) => url.to_string(),
-                Err(msg) => format!("Not found: {}" , msg.to_string() )                 
+                Ok(url) => url.to_string(),
+                Err(message) => format!("Not found: {}", message),
             }
         }
+
         Security::UnexpectedUrl => {
             match server {
-            Err(msg) => msg.to_string(),
-            Ok(msg)=> panic!("{}" , msg)
+                Ok(url) => panic!("{}", url),
+                Err(message) => message.to_string(),
             }
-
         }
     }
-
 }
