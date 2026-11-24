@@ -1,4 +1,5 @@
-mod err;
+pub mod err;
+pub use err::{ParseErr, ReadErr};
 
 use err::{ParseErr, ReadErr};
 use json::JsonValue;
