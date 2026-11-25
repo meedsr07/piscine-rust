@@ -1,16 +1,20 @@
 pub fn talking(text: &str) -> &str {
     let clear = text.trim();
-    let chars : Vec<char> = clear.chars().collect();
 
-    if text.is_empty() {
+    if clear.is_empty() {
         return "Just say something!";
-    }else if text.to_uppercase() == text  && chars[text.len() - 1]  == '?' {
+    }
+
+    let is_question = clear.ends_with('?');
+    let is_yelling = clear.to_uppercase() == clear && clear.to_lowercase() != clear;
+
+    if is_yelling && is_question {
         return "Quiet, I am thinking!";
-    }else if text.to_uppercase() == text  {
-            return "There is no need to yell, calm down!";
-    }else if text.to_uppercase() != text  && chars[text.len() - 1]  == '?' {
+    } else if is_yelling {
+        return "There is no need to yell, calm down!";
+    } else if is_question {
         return "Sure.";
     }
-    return "Interesting"
+
+    "Interesting"
 }
-    
