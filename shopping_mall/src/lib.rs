@@ -20,24 +20,33 @@ pub fn biggest_store(mall: &Mall) -> (String, Store) {
 
 
 
-pub fn highest_paid_employee(mall : &Mall)  -> Vec<(String , Employee)> { 
-    let mut highest : Option<(&String , &Employee)> = None;
-    let mut employee : Vec<(String , Employee)> = Vec::new();
+pub fn highest_paid_employee(mall: &Mall) -> Vec<(String, Employee)> {
+    let mut highest_salary = 0.0;
+
     for floor in mall.floors.values() {
         for store in floor.stores.values() {
-            for (name, empl) in &store.employees {
-                if highest.is_none() || empl.salary > highest.unwrap().1.salary {
-                    highest = Some((name , empl))
+            for employee in store.employees.values() {
+                if employee.salary > highest_salary {
+                    highest_salary = employee.salary;
                 }
             }
         }
     }
-    let (name , emp) = highest.unwrap();
-    employee.push((name.clone() , emp.clone()));
 
-    employee
+    let mut employees = Vec::new();
+
+    for floor in mall.floors.values() {
+        for store in floor.stores.values() {
+            for (name, employee) in &store.employees {
+                if employee.salary == highest_salary {
+                    employees.push((name.clone(), employee.clone()));
+                }
+            }
+        }
+    }
+
+    employees
 }
-
 
 // Number of employees: 13
 
